@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Assam Cultural Map</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <h1 class="logo">Assam Cultural Map</h1>
+
+        <div class="nav-links">
+            <a href="/">Culture</a>
+            <a href="#map">Map</a>
+            <a href="#planner">Plan Trip</a>
+            <a href="#contribute">Contribute</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+
+    <!-- SEARCH BOX -->
+
+    <div class="search-wrapper">
+        <div class="input-holder">
+            <input type="text" class="search-input" placeholder="           Search"/>
+            <button class="search-icon" onclick="searchToggle(this,event);">
+                <span></span>
+            </button>
+        </div>
+        <span class="close" onclick="searchToggle(this,event);"></span>
+    </div>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="bubble-container">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+
+        <h2>Discover the Culture of Assam</h2>
+
+        <p>
+            Explore festivals, crafts, food, and heritage from different districts of Assam.
+            Support local communities and discover hidden cultural experiences.
+        </p>
+
+        <a href="#map" class="btn">Explore Map</a>
+        <a href="/planner" class="btn">Plan Trip</a>
+
+    </section>
+
+
+    <!-- CULTURAL EXPERIENCES -->
+
+    <section class="section">
+
+        <h2>Assam Cultural Experiences</h2>
+
+        <div class="card-container">
+
+            <a href="/category/festivals" class="card">
+                <h3>Festivals</h3>
+                <p>Bihu, Raas Festival and other traditional celebrations.</p>
+            </a>
+
+            <a href="/category/food" class="card">
+                <h3>Food</h3>
+                <p>Discover authentic Assamese cuisine.</p>
+            </a>
+
+            <a href="/category/crafts" class="card">
+                <h3>Crafts</h3>
+                <p>Handloom weaving and bamboo craft traditions.</p>
+            </a>
+
+            <a href="/category/heritage" class="card">
+                <h3>Heritage</h3>
+                <p>Temples, monuments and cultural landmarks.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAP SECTION -->
+
+    <section class="section" id="map">
+
+        <h2>District Cultural Map</h2>
+
+        <div id="map-container" style="height:650px;"></div>
+
+    </section>
+
+
+    <!-- TRIP PLANNER -->
+
+    <section class="section" id="planner">
+
+        <div class="form-container">
+
+            <h2>Smart Cultural Trip Planner</h2>
+
+            <form action="/generate-plan" method="POST">
+
+                <label>Select Interest</label>
+
+                <select name="interest" required>
+                    <option value="food">Food</option>
+                    <option value="festivals">Festivals</option>
+                    <option value="crafts">Crafts</option>
+                    <option value="heritage">Heritage</option>
+                </select>
+
+                <label>Trip Duration</label>
+
+                <select name="days" required>
+                    <option value="1">1 Day</option>
+                    <option value="2">2 Days</option>
+                    <option value="3">3 Days</option>
+                </select>
+
+                <button type="submit">Generate Plan</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTRIBUTION FORM -->
+
+    <section class="section" id="contribute">
+
+        <h2>Contribute Cultural Entry</h2>
+
+        <form action="/submit" method="POST" enctype="multipart/form-data">
+
+            <input type="text" name="district" placeholder="District" required>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="food">Food</option>
+                <option value="festivals">Festivals</option>
+                <option value="crafts">Crafts</option>
+                <option value="heritage">Heritage</option>
+            </select>
+
+            <input type="text" name="title" placeholder="Title">
+
+            <textarea name="description" placeholder="Description" required></textarea>
+
+            <input type="file" name="media" accept="image/*,video/*" multiple required>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <h2>About Assam Cultural Experience Engine</h2>
+
+        <p>
+            The Assam Cultural Experience Engine is an interactive platform designed to
+            showcase the rich cultural heritage of Assam through a digital map. Each
+            district highlights its unique traditions, festivals, cuisine, music, and
+            historical landmarks.
+        </p>
+
+        <p>
+            Users can explore different districts and discover the diverse cultural
+            identities that make Assam unique. The platform also allows people to
+            contribute cultural information, helping build a community-driven cultural
+            archive.
+        </p>
+
+        <p>
+            This project aims to preserve and promote Assam’s traditions while making
+            cultural exploration engaging, educational, and accessible through technology.
+        </p>
+
+    </section>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>   <!--maps.googleapis.com-->
+    <script src="/static/script.js"></script>
+
+    <script>
+
+        var map = L.map('map-container').setView([26.2006, 92.9376], 7);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+
+        /* Example district markers */
+
+        L.marker([26.1445, 91.7362])
+            .addTo(map)
+            .bindPopup("<a href='/gallery/food/guwahati'>Guwahati</a>");
+
+        L.marker([26.9278, 94.2037])
+            .addTo(map)
+            .bindPopup("<a href='/gallery/festivals/jorhat'>Jorhat</a>");
+
+        L.marker([26.9497, 94.1824])
+            .addTo(map)
+            .bindPopup("<a href='/gallery/crafts/majuli'>Majuli</a>");
+
+    </script>
+
+</body>
+</html>
