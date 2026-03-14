@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>{{ district }} - {{ category }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script>
+
+        function shareMedia(url){
+            if(navigator.share){
+                navigator.share({
+                    title: "Cultural Media",
+                    text: "Check this out",
+                    url: url
+                });
+            }else{
+                window.open("https://wa.me/?text=" + encodeURIComponent(url));
+            }
+        }
+
+    </script>
+
+</head>
+
+<body>
+
+    <h1>{{ district }} - {{ category }}</h1>
+
+    <div class="gallery-container">
+
+        {% if entries %}
+
+        <form id="deleteForm" action="/delete-multiple?password=Monish@2428" method="POST"></form>
+
+            <div class="entries-container">
+
+                {% for entry in entries %}
+
+                <div class="plan-card">
+
+                    <input type="checkbox" name="delete_ids" value="{{ entry.id }}">
+
+                    {% set media_url = url_for('static', filename='uploads/' + entry.media) %}
+
+                    {% if entry.media.endswith('.mp4') or entry.media.endswith('.webm') or entry.media.endswith('.mov') %}
+
+                        <video controls width="300">
+                            <source src="{{ media_url }}">
+                        </video>
+
+                    {% else %}
+
+                        <img src="{{ media_url }}" width="300">
+
+                    {% endif %}
+
+                    <h3>{{ entry.title }}</h3>
+
+                    <p>{{ entry.description }}</p>
+
+                    <p><b>District:</b> {{ entry.district }}</p>
+
+                    <a href="{{ media_url }}" download class="btn">Download</a>
+
+                    <button onclick="shareMedia('{{ media_url }}')" class="btn">
+                        Share
+                    </button>
+
+                    <a href="/delete/{{ entry.id }}?password=Monish@2428" class="delete-btn">
+                        Delete
+                    </a>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            
+
+</form>
+
+{% else %}
+
+<p class="no-data">No media available for this location yet.</p>
+
+{% endif %}
+
+</div>
+
+<div class="action-buttons">
+    <button type="submit" form="deleteForm" class="delete-selected">Delete Selected</button>
+    <a href="/" class="home-btn">Home</a>
+</div>
+
+</body>
+</html>

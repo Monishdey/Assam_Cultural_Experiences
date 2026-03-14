@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Trip Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <h1>Smart Cultural Trip Planner</h1>
+
+        <form action="/generate-plan" method="POST">
+
+            <label>Select Interest</label>
+
+            <select name="interest">
+                <option value="food">Food</option>
+                <option value="festivals">Festivals</option>
+                <option value="crafts">Crafts</option>
+                <option value="heritage">Heritage</option>
+            </select>
+
+            <label>Trip Duration</label>
+
+            <select name="days">
+                <option value="1">1 Day</option>
+                <option value="2">2 Days</option>
+                <option value="3">3 Days</option>
+            </select>
+
+            <button type="submit">Generate Plan</button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

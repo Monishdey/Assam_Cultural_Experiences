@@ -1,0 +1,27 @@
+<h1 style="text-align:center;">Contribute Cultural Information</h1>
+
+<div class="form-container">
+
+    <form action="/submit" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="district" placeholder="District" required>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option value="food">Food</option>
+            <option value="festivals">Festivals</option>
+            <option value="crafts">Crafts</option>
+            <option value="heritage">Heritage</option>
+        </select>
+
+        <input type="text" name="title" placeholder="Title" required>
+
+        <textarea name="description" placeholder="Description" required></textarea>
+
+        <input type="file" name="media" accept="image/*,video/*" multiple required>
+
+        <button type="submit">Submit</button>
+
+    </form>
+
+</div>

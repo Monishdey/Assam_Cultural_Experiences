@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ category }} Experiences</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <h1>{{ category }} Experiences</h1>
+
+    <h3>Select District</h3>
+
+    <div class="cards">
+
+        {% for d in districts %}
+
+        <a class="card" href="/gallery/{{ category }}/{{ d[0] }}">
+            {{ d[0] }}
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/">Back</a>
+
+</body>
+
+</html>

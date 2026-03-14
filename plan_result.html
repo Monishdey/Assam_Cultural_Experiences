@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cultural Trip Plan</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="plan-container">
+
+        <h1>Your Cultural Trip Plan</h1>
+
+        <div class="plan-info">
+            <p><b>Interest:</b> {{ interest }}</p>
+            <p><b>Trip Duration:</b> {{ days }} day(s)</p>
+        </div>
+
+        <div class="gallery">
+
+            {% for entry in results %}
+
+                <div class="plan-card">
+
+                    {% set media_url = url_for('static', filename='uploads/' + entry.media) %}
+                    {% if entry.media.lower().endswith(('.mp4','.mov','.webm')) %}
+                    <video controls width="100%">
+                        <source src="{{ media_url }}">
+                    </video>
+                    {% else %}
+                    <img src="{{ media_url }}" width="100%">
+                    {% endif %}
+
+                    <h3>{{ entry.title }}</h3>
+
+                    <p>{{ entry.description }}</>
+
+                    <p><b>District:</b> {{ entry.district }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/planner" class="btn">Plan Again</a>
+
+    </div>
+
+</body>
+
+</html>
